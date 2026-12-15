@@ -4,6 +4,11 @@ A living notebook of engineering experience, maintained by humans and their coll
 
 These are working principles, not universal laws. Record context, exceptions, tensions and evidence. A contradiction is an opportunity to understand the boundary of a principle, not a reason to erase it.
 
+## Specialized notebooks
+
+- [UX/UI principles](ux/PRINCIPLES.md) — general interaction principles, initially recovered from VideoManager.
+- [UX/UI cases and open questions](ux/CASES.md) — generalized experience and tensions.
+
 ## Principles
 
 ### P001 — Separate requested state from observed state
@@ -85,6 +90,12 @@ Tools redistribute human effort and skills. A calculator may reduce mental arith
 ### P026 — Treat automation as a multidimensional design choice
 Perception, decision, execution, observability and intervention can be delegated independently. Evaluate benefits and harms in context rather than treating automation as inherently good or bad, or assuming that more autonomy means progress. Technologies are not morally intentional agents merely by virtue of being tools, but their design and deployment can shape incentives, capabilities and outcomes. Consider who benefits and who bears transition costs.
 
+### P027 — Dimensional compatibility does not imply geometric compatibility
+Matching bounding dimensions does not establish containment, clearance or an executable assembly path. A rounded oblong opening may reject a rectangular connector of the same nominal width and height. Check actual profiles, tolerances, orientation and insertion paths. Origin: a fabricated power-supply enclosure; the interference was predicted during printing, before physical fit testing. Related: P008, P025.
+
+### P028 — Preserve the rationale when revising a solution
+A principle describes a desired relationship or property; a design decision describes one way to achieve it. Changing a mechanism need not invalidate its rationale. Preserve evidence and revision history so future work can reuse lessons without blindly repeating old implementations. Rebuilding may be appropriate, but compare its cost with adaptation and the loss of accumulated knowledge. Origin: iterative UI design and engineering collaboration.
+
 ## How to contribute
 
 - Capture an idea immediately, even as a single sentence.
@@ -97,7 +108,7 @@ Perception, decision, execution, observability and intervention can be delegated
 
 ## Open tensions
 
-- Controlled degradation versus fail-safe shutdown (P004/P005).
+- Controlled degradation versus fail-safe shutdown (P004/P005): neither is universally preferable; choose according to safety, intended function and consequences of continuing or stopping.
 - Reusable abstraction versus unnecessary complexity (P006/P010).
 - Automation versus explicit authority and recoverability (P009/P014).
 - Independent physical observation versus instrumentation cost (P001/P002).
