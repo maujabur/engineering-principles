@@ -226,3 +226,31 @@ The perceptual weight of the confirmation should be proportional to the conseque
 Confirmation exists to create a deliberate decision boundary. If the operator can fail to notice that the system is waiting for confirmation, that boundary has failed regardless of whether the underlying control technically changed state.
 
 The appropriate surface depends on consequence and complexity. The principle governs perceptibility, context, and proportionality rather than prescribing one visual component.
+
+
+## 9. Compact command interfaces for frequent manual operation
+
+### Principle
+
+For embedded serial monitors, laboratory instruments, diagnostic consoles and similar interfaces operated frequently by technical users, prefer concise, memorable commands that minimize repetitive typing without sacrificing semantic clarity or operational safety.
+
+### Implementation guidance
+
+- Prefer two- or three-character mnemonics where they are unambiguous within the command set. Use consistent mnemonics across related instruments when their semantics are equivalent. Longer names or aliases are appropriate when they improve clarity or discoverability.
+- Prefer case-insensitive command names, a simple whitespace-delimited grammar, and support for CR, LF and CRLF in interactive serial terminals. Do not silently normalize case-sensitive argument values.
+- Where appropriate, a parameter command without an argument queries its current value; an explicit argument requests a change. Document units, ranges, defaults and accepted precision; return effective values and units after normalization.
+- Provide concise, deterministic, script-friendly responses and explicit success/error indications (for example, `OK` and `ERR`). Distinguish command acceptance, execution state, and independently observed results.
+- Provide readily accessible help (for example, `?` or `HLP`), including syntax, units and constraints.
+- Validate inputs and combinations before applying changes. Reject ambiguous or invalid commands without unintended state changes.
+- Keep stop/interruption commands available during ordinary operation where applicable. Short commands must not bypass interlocks, permissions, deliberate confirmations or fail-safe behavior; a software stop is not a substitute for a required independent safety mechanism.
+- Separate the human-operated console from the underlying domain logic and machine-to-machine protocols. A compact human CLI does not prescribe the grammar for MQTT, structured APIs or general-purpose administrative tools.
+
+### Example
+
+A pulse-generator console might use `FR 20` (frequency in Hz), `PW 500` (pulse width in microseconds), `NP 100` (pulse count), `RUN`, `STP`, `TRG`, `ST`, `CFG` and `?`. These examples are illustrative, not a universal reserved vocabulary. Querying `FR` could return `FR=20 Hz`; setting it could return `OK FR=20 Hz`. Acceptance does not imply physical emission or completion.
+
+### Rationale and scope
+
+Repeated interaction with an instrument favors low typing overhead, predictable feedback and a small vocabulary that can be learned through use. This is a maintainer preference for frequently operated technical consoles, inspired by classic microcomputer monitors and the design of a laboratory pulse generator (2026-12-16). It is not a universal CLI mandate or evidence of measured usability improvement; infrequent, complex or consequential operations may favor explicit descriptive commands instead.
+
+Related: UX principles 4 and 8; general principles P001, P002, P007 and P022.
